@@ -250,76 +250,76 @@ frontend/src/
 
 - [✅] Express.js setup (server.js + middleware)
 - [✅] PostgreSQL connection (config/db.js + .env)
-- [ ] **1.1 SQL Schema**
-  - [ ] Write `config/init.sql` with CREATE TABLE statements
-  - [ ] Create `users` table (id, name, email, password, address, role, timestamps)
-  - [ ] Create `stores` table (id, name, email, address, owner_id FK, timestamps)
-  - [ ] Create `ratings` table (id, user_id FK, store_id FK, rating, timestamps)
-  - [ ] Add CHECK constraints (role values, rating 1–5)
-  - [ ] Add UNIQUE constraints (emails, user+store rating combo)
-  - [ ] Add indexes (users.email, users.name, stores.email, stores.name)
-  - [ ] Run SQL and verify tables in pgAdmin
-- [ ] **1.2 Auth Middleware**
-  - [ ] Create `middleware/auth.js` — JWT token verification
-  - [ ] Add `authenticateToken` function (extract token from header, verify, attach user)
-  - [ ] Add `authorizeRoles(...roles)` function (check user role)
+- [✅] **1.1 SQL Schema**
+  - [✅] Write `config/init.sql` with CREATE TABLE statements
+  - [✅] Create `users` table (id, name, email, password, address, role, timestamps)
+  - [✅] Create `stores` table (id, name, email, address, owner_id FK, timestamps)
+  - [✅] Create `ratings` table (id, user_id FK, store_id FK, rating, timestamps)
+  - [✅] Add CHECK constraints (role values, rating 1–5)
+  - [✅] Add UNIQUE constraints (emails, user+store rating combo)
+  - [✅] Add indexes (users.email, users.name, stores.email, stores.name)
+  - [✅] Run SQL and verify tables in pgAdmin
+- [✅] **1.2 Auth Middleware**
+  - [✅] Create `middleware/auth.js` — JWT token verification
+  - [✅] Add `authenticateToken` function (extract token from header, verify, attach user)
+  - [✅] Add `authorizeRoles(...roles)` function (check user role)
   - [ ] Test middleware with a protected test route
-- [ ] **1.3 Validation Middleware**
-  - [ ] Create `middleware/validate.js` — express-validator rules
-  - [ ] Add signup validation (name 20–60, email, password 8–16 + uppercase + special, address max 400)
-  - [ ] Add login validation (email, password)
-  - [ ] Add password update validation (old password, new password rules)
-  - [ ] Add store creation validation (name, email, address)
-  - [ ] Add rating validation (rating 1–5)
-- [ ] **1.4 Auth Routes & Controller**
-  - [ ] Create `routes/auth.routes.js`
-  - [ ] Create `controllers/auth.controller.js`
-  - [ ] `POST /api/auth/signup` — hash password with bcrypt, insert user, return JWT
-  - [ ] `POST /api/auth/login` — verify email + password, return JWT with role
-  - [ ] `PUT /api/auth/password` — verify old password, hash new, update
+- [✅] **1.3 Validation Middleware**
+  - [✅] Create `middleware/validate.js` — express-validator rules
+  - [✅] Add signup validation (name 20–60, email, password 8–16 + uppercase + special, address max 400)
+  - [✅] Add login validation (email, password)
+  - [✅] Add password update validation (old password, new password rules)
+  - [✅] Add store creation validation (name, email, address)
+  - [✅] Add rating validation (rating 1–5)
+- [✅] **1.4 Auth Routes & Controller**
+  - [✅] Create `routes/auth.routes.js`
+  - [✅] Create `controllers/auth.controller.js`
+  - [✅] `POST /api/auth/signup` — hash password with bcrypt, insert user, return JWT
+  - [✅] `POST /api/auth/login` — verify email + password, return JWT with role
+  - [✅] `PUT /api/auth/password` — verify old password, hash new, update
   - [ ] Test all 3 endpoints with Postman / curl
-- [ ] **1.5 Seed Script**
-  - [ ] Create `seed.js` — run init.sql + insert default admin
-  - [ ] Add `npm run seed` script to package.json
-  - [ ] Test: run seed → verify admin in pgAdmin → login with admin credentials
+- [✅] **1.5 Seed Script**
+  - [✅] Create `seed.js` — run init.sql + insert default admin
+  - [✅] Add `npm run seed` script to package.json
+  - [✅] Test: run seed → verify admin in pgAdmin → login with admin credentials
 
 ---
 
 ### Phase 2 — Backend Features
 
-- [ ] **2.1 Admin Dashboard Route**
-  - [ ] Create `routes/admin.routes.js`
-  - [ ] Create `controllers/admin.controller.js`
-  - [ ] `GET /api/admin/dashboard` — query COUNT from users, stores, ratings tables
-  - [ ] Protect with `authenticateToken` + `authorizeRoles('admin')`
-  - [ ] Test: login as admin → hit dashboard endpoint
-- [ ] **2.2 Admin User Management**
-  - [ ] `POST /api/admin/users` — create user with any role (admin/user/store_owner)
-  - [ ] `GET /api/admin/users` — list all users with query params for filtering (name, email, address, role)
-  - [ ] `GET /api/admin/users/:id` — single user details, include store rating if store_owner
-  - [ ] Add sorting support (ORDER BY name/email/address/role ASC/DESC)
-  - [ ] Test: create users of each role → list → filter → view details
-- [ ] **2.3 Admin Store Management**
-  - [ ] `POST /api/admin/stores` — create store + assign owner_id
-  - [ ] `GET /api/admin/stores` — list stores with avg rating (JOIN + GROUP BY)
-  - [ ] Add filtering (name, email, address) and sorting support
-  - [ ] Test: create store → assign owner → list with ratings
-- [ ] **2.4 Store Routes (Normal Users)**
-  - [ ] Create `routes/store.routes.js`
-  - [ ] Create `controllers/store.controller.js`
-  - [ ] `GET /api/stores` — list all stores with avg rating + search (name/address via ILIKE)
-  - [ ] `GET /api/stores/:id` — store details + user's own rating for that store
-  - [ ] Test: list stores → search by name → view single store
-- [ ] **2.5 Rating Routes**
-  - [ ] `POST /api/stores/:id/rating` — submit rating (1–5), prevent duplicates
-  - [ ] `PUT /api/stores/:id/rating` — modify existing rating
-  - [ ] Test: submit rating → verify in DB → modify → verify update
-- [ ] **2.6 Owner Dashboard Route**
-  - [ ] Create `routes/owner.routes.js`
-  - [ ] Create `controllers/owner.controller.js`
-  - [ ] `GET /api/owner/dashboard` — avg rating + list of users who rated (JOIN ratings + users)
-  - [ ] Protect with `authorizeRoles('store_owner')`
-  - [ ] Test: login as store_owner → view dashboard data
+- [✅] **2.1 Admin Dashboard Route**
+  - [✅] Create `routes/admin.routes.js`
+  - [✅] Create `controllers/admin.controller.js`
+  - [✅] `GET /api/admin/dashboard` — query COUNT from users, stores, ratings tables
+  - [✅] Protect with `authenticateToken` + `authorizeRoles('admin')`
+  - [✅] Test: login as admin → hit dashboard endpoint
+- [✅] **2.2 Admin User Management**
+  - [✅] `POST /api/admin/users` — create user with any role (admin/user/store_owner)
+  - [✅] `GET /api/admin/users` — list all users with query params for filtering (name, email, address, role)
+  - [✅] `GET /api/admin/users/:id` — single user details, include store rating if store_owner
+  - [✅] Add sorting support (ORDER BY name/email/address/role ASC/DESC)
+  - [✅] Test: create users of each role → list → filter → view details
+- [✅] **2.3 Admin Store Management**
+  - [✅] `POST /api/admin/stores` — create store + assign owner_id
+  - [✅] `GET /api/admin/stores` — list stores with avg rating (JOIN + GROUP BY)
+  - [✅] Add filtering (name, email, address) and sorting support
+  - [✅] Test: create store → assign owner → list with ratings
+- [✅] **2.4 Store Routes (Normal Users)**
+  - [✅] Create `routes/store.routes.js`
+  - [✅] Create `controllers/store.controller.js`
+  - [✅] `GET /api/stores` — list all stores with avg rating + search (name/address via ILIKE)
+  - [✅] `GET /api/stores/:id` — store details + user's own rating for that store
+  - [✅] Test: list stores → search by name → view single store
+- [✅] **2.5 Rating Routes**
+  - [✅] `POST /api/stores/:id/rating` — submit rating (1–5), prevent duplicates
+  - [✅] `PUT /api/stores/:id/rating` — modify existing rating
+  - [✅] Test: submit rating → verify in DB → modify → verify update
+- [✅] **2.6 Owner Dashboard Route**
+  - [✅] Create `routes/owner.routes.js`
+  - [✅] Create `controllers/owner.controller.js`
+  - [✅] `GET /api/owner/dashboard` — avg rating + list of users who rated (JOIN ratings + users)
+  - [✅] Protect with `authorizeRoles('store_owner')`
+  - [✅] Test: login as store_owner → view dashboard data
 
 ---
 

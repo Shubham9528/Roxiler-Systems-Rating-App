@@ -1,9 +1,9 @@
-const pg = require("pg");
+const { Pool } = require("pg");
 const dotenv = require("dotenv");
 
 dotenv.config();
 
-const db = new pg.Client({
+const db = new Pool({
   user: process.env.DB_USER,
   host: process.env.DB_HOST,
   database: process.env.DB_NAME,
@@ -11,8 +11,13 @@ const db = new pg.Client({
   port: parseInt(process.env.DB_PORT) || 5432,
 });
 
+// Test connection on startup
 db.connect()
-  .then(() => console.log("✅ Connected to PostgreSQL"))
+  .then((client) => {
+    console.log("✅ Connected to PostgreSQL");
+    client.release();
+  })
   .catch((err) => console.error("❌ Database connection error:", err.message));
 
 module.exports = db;
+
