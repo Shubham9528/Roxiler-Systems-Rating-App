@@ -1,16 +1,68 @@
+import { Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./pages/dashboard/DashboardLayout";
+
+// Public Pages
+import LandingPage from "./pages/LandingPage";
+import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
+
+// Admin Pages
+import AdminDashboard from "./pages/dashboard/AdminDashboard";
+import AdminUsers from "./pages/dashboard/AdminUsers";
+import AdminStores from "./pages/dashboard/AdminStores";
+import UserDetails from "./pages/dashboard/UserDetails";
+
+// User Pages
+import UserStores from "./pages/dashboard/UserStores";
+
+// Owner Pages
+import OwnerDashboard from "./pages/dashboard/OwnerDashboard";
+
+// Shared Pages
+import ChangePassword from "./pages/dashboard/ChangePassword";
+
 function App() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-900 text-white p-4">
-      {/* Container for Centered Content */}
-      <div className="text-center max-w-md space-y-4">
-        <h1 className="text-4xl font-bold tracking-tight text-indigo-400">
-          Centered Text with Tailwind CSS
-        </h1>
-        <p className="text-slate-300 text-lg">
-          This text is centered horizontally using <code className="bg-slate-800 px-2 py-1 rounded text-indigo-300">text-center</code> and vertically on the page using Flexbox (<code className="bg-slate-800 px-2 py-1 rounded text-indigo-300">flex items-center justify-center</code>).
-        </p>
-      </div>
-    </div>
+    <>
+      <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+
+        {/* Admin Routes */}
+        <Route element={<ProtectedRoute roles={["admin", "superadmin"]} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/users" element={<AdminUsers />} />
+            <Route path="/admin/users/:id" element={<UserDetails />} />
+            <Route path="/admin/stores" element={<AdminStores />} />
+          </Route>
+        </Route>
+
+        {/* User Routes */}
+        <Route element={<ProtectedRoute roles={["user"]} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/user/stores" element={<UserStores />} />
+            <Route path="/user/password" element={<ChangePassword />} />
+          </Route>
+        </Route>
+
+        {/* Owner Routes */}
+        <Route element={<ProtectedRoute roles={["store_owner"]} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/owner/dashboard" element={<OwnerDashboard />} />
+            <Route path="/owner/password" element={<ChangePassword />} />
+          </Route>
+        </Route>
+
+        {/* Fallback route */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
 

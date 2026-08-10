@@ -6,7 +6,7 @@ A full-stack web application where users can submit ratings (1–5) for stores. 
 
 | Layer        | Technology                                                 |
 | :----------- | :--------------------------------------------------------- |
-| **Frontend** | React 19 + TypeScript + Vite + Tailwind CSS v4             |
+| **Frontend** | React 19 + JavaScript (JSX) + Vite + Tailwind CSS v4       |
 | **Backend**  | Express.js                                                 |
 | **Database** | PostgreSQL                                                 |
 | **Auth**     | JWT (access + refresh tokens), bcrypt for password hashing |
@@ -150,36 +150,35 @@ backend/
 
 ```
 frontend/src/
-├── main.tsx                          # Entry point with BrowserRouter
-├── App.tsx                           # Routes + ProtectedRoute wrappers
+├── main.jsx                          # Entry point with BrowserRouter
+├── App.jsx                           # Routes + ProtectedRoute wrappers
 ├── index.css                         # Tailwind + global styles
 ├── context/
-│   └── AuthContext.tsx               # Auth state, login/logout/signup
+│   └── AuthContext.jsx               # Auth state, login/logout/signup
 ├── utils/
-│   ├── api.ts                        # Axios instance + JWT interceptor
-│   └── validators.ts                 # Client-side validation functions
+│   ├── api.js                        # Axios instance + JWT interceptor
+│   └── validators.js                 # Client-side validation functions
 ├── components/
-│   ├── ProtectedRoute.tsx            # Route guard by role
-│   ├── Sidebar.tsx                   # Collapsible nav (role-aware)
-│   ├── DashboardLayout.tsx           # Sidebar + header + content wrapper
-│   ├── DataTable.tsx                 # Sortable, filterable table
-│   ├── StatCard.tsx                  # Dashboard metric card
-│   ├── StarRating.tsx                # Interactive 1–5 star input
-│   └── Modal.tsx                     # Reusable modal with backdrop
+│   ├── ProtectedRoute.jsx            # Route guard by role
+│   ├── StarRating.jsx                # Interactive 1–5 star input
+│   └── Modal.jsx                     # Reusable modal with backdrop
 ├── pages/
-│   ├── LoginPage.tsx                 # Single login (all roles)
-│   ├── SignupPage.tsx                # Normal user registration
-│   ├── admin/
-│   │   ├── AdminDashboard.tsx        # Stats overview
-│   │   ├── AdminStores.tsx           # Store list + add store
-│   │   ├── AdminUsers.tsx            # User list + add user
-│   │   └── UserDetails.tsx           # Individual user view
-│   ├── user/
-│   │   ├── UserStores.tsx            # Browse + rate stores
-│   │   └── ChangePassword.tsx        # Update password
-│   └── owner/
-│       ├── OwnerDashboard.tsx        # Avg rating + raters list
-│       └── ChangePassword.tsx        # Update password
+│   ├── LandingPage.jsx               # Public home / landing page
+│   ├── LoginPage.jsx                 # Single login (all roles)
+│   ├── SignupPage.jsx                # Normal user registration
+│   └── dashboard/
+│       ├── AdminDashboard.jsx        # Admin stats overview
+│       ├── AdminStores.jsx           # Admin store list + add store
+│       ├── AdminUsers.jsx            # Admin user list + add user
+│       ├── UserDetails.jsx           # Admin individual user view
+│       ├── UserStores.jsx            # User browse + rate stores
+│       ├── OwnerDashboard.jsx        # Owner avg rating + raters list
+│       ├── ChangePassword.jsx        # Update password (user + owner)
+│       ├── DashboardLayout.jsx       # Sidebar + header + content wrapper
+│       └── components/
+│           ├── Sidebar.jsx           # Collapsible nav (role-aware)
+│           ├── DataTable.jsx         # Sortable, filterable table
+│           └── StatCard.jsx          # Dashboard metric card
 ```
 
 ---
@@ -188,6 +187,7 @@ frontend/src/
 
 ### Auth Pages
 
+- **LandingPage**: Public home page with hero section, feature highlights, and CTA buttons (Login / Sign Up).
 - **LoginPage**: Email + password form, validates fields, routes to role-specific dashboard on success.
 - **SignupPage**: Name (20–60 chars), email, address (max 400), password (8–16 + uppercase + special char). Real-time validation feedback.
 
@@ -324,98 +324,101 @@ frontend/src/
 
 ### Phase 3 — Frontend Foundation
 
-- [ ] **3.1 Install Dependencies**
-  - [ ] Install `react-router-dom`
-  - [ ] Install `axios`
-  - [ ] Install `react-hot-toast`
-  - [ ] Install `lucide-react` (icons)
-- [ ] **3.2 API Utility**
-  - [ ] Create `utils/api.ts` — axios instance with baseURL (`http://localhost:5000/api`)
-  - [ ] Add JWT interceptor (attach token from localStorage to Authorization header)
-  - [ ] Add response interceptor (redirect to login on 401)
-- [ ] **3.3 Validators Utility**
-  - [ ] Create `utils/validators.ts`
-  - [ ] `validateName(name)` — 20–60 characters
-  - [ ] `validateEmail(email)` — regex pattern
-  - [ ] `validatePassword(password)` — 8–16 chars, uppercase, special char
-  - [ ] `validateAddress(address)` — max 400 characters
-- [ ] **3.4 Auth Context**
-  - [ ] Create `context/AuthContext.tsx`
-  - [ ] Store: token, user (id, name, email, role), isAuthenticated
-  - [ ] Methods: `login()`, `signup()`, `logout()`
-  - [ ] Persist token in localStorage, decode JWT to get user info
-  - [ ] Wrap app with `AuthProvider` in `main.tsx`
-- [ ] **3.5 Protected Route Component**
-  - [ ] Create `components/ProtectedRoute.tsx`
-  - [ ] Check if user is authenticated → redirect to `/login` if not
-  - [ ] Check if user has required role → redirect to `/unauthorized` if wrong role
-- [ ] **3.6 Layout Components**
-  - [ ] Create `components/Sidebar.tsx` — role-aware navigation links
-  - [ ] Create `components/DashboardLayout.tsx` — sidebar + header + main content area
-  - [ ] Add logout button in header/sidebar
-  - [ ] Mobile responsive: hamburger menu toggle
-- [ ] **3.7 Shared UI Components**
-  - [ ] Create `components/DataTable.tsx` — sortable columns, filter inputs, click-to-sort
-  - [ ] Create `components/StatCard.tsx` — icon + value + label with gradient bg
-  - [ ] Create `components/StarRating.tsx` — interactive 1–5 stars, hover preview, click to set
-  - [ ] Create `components/Modal.tsx` — backdrop blur, slide-in, close on escape
-- [ ] **3.8 Router Setup**
-  - [ ] Update `App.tsx` with React Router routes
-  - [ ] Add `BrowserRouter` in `main.tsx`
-  - [ ] Define all routes with ProtectedRoute wrappers per role
-  - [ ] Test: navigate between routes, verify redirects work
+- [ ] **3.1 Install Dependencies** (already installed)
+  - [✅] `react-router-dom` already installed
+  - [✅] `axios` already installed
+  - [✅] `react-hot-toast` already installed
+  - [✅] `lucide-react` already installed
+- [✅] **3.2 API Utility**
+  - [✅] Create `utils/api.js` — axios instance with baseURL (`http://localhost:5000/api`)
+  - [✅] Add JWT interceptor (attach token from localStorage to Authorization header)
+  - [✅] Add response interceptor (redirect to login on 401)
+- [✅] **3.3 Validators Utility**
+  - [✅] Create `utils/validators.js`
+  - [✅] `validateName(name)` — 20–60 characters
+  - [✅] `validateEmail(email)` — regex pattern
+  - [✅] `validatePassword(password)` — 8–16 chars, uppercase, special char
+  - [✅] `validateAddress(address)` — max 400 characters
+- [✅] **3.4 Auth Context**
+  - [✅] Create `context/AuthContext.jsx`
+  - [✅] Store: token, user (id, name, email, role), isAuthenticated
+  - [✅] Methods: `login()`, `signup()`, `logout()`
+  - [✅] Persist token in localStorage, decode JWT to get user info
+  - [✅] Wrap app with `AuthProvider` in `main.jsx`
+- [✅] **3.5 Protected Route Component**
+  - [✅] Create `components/ProtectedRoute.jsx`
+  - [✅] Check if user is authenticated → redirect to `/login` if not
+  - [✅] Check if user has required role → redirect to `/unauthorized` if wrong role
+- [✅] **3.6 Layout Components**
+  - [✅] Create `pages/dashboard/components/Sidebar.jsx` — role-aware navigation links
+  - [✅] Create `pages/dashboard/DashboardLayout.jsx` — sidebar + header + main content area
+  - [✅] Add logout button in header/sidebar
+  - [✅] Mobile responsive: hamburger menu toggle
+- [✅] **3.7 Shared UI Components**
+  - [✅] Create `pages/dashboard/components/DataTable.jsx` — sortable columns, filter inputs, click-to-sort
+  - [✅] Create `pages/dashboard/components/StatCard.jsx` — icon + value + label with gradient bg
+  - [✅] Create `components/StarRating.jsx` — interactive 1–5 stars, hover preview, click to set
+  - [✅] Create `components/Modal.jsx` — backdrop blur, slide-in, close on escape
+- [✅] **3.8 Router Setup**
+  - [✅] Update `App.jsx` with React Router routes
+  - [✅] Add `BrowserRouter` in `main.jsx`
+  - [✅] Define all routes with ProtectedRoute wrappers per role
+  - [✅] Test: navigate between routes, verify redirects work
 
 ---
 
 ### Phase 4 — Frontend Pages
 
 - [ ] **4.1 Auth Pages**
-  - [ ] Create `pages/LoginPage.tsx` — email + password form
+  - [ ] Create `pages/LandingPage.jsx` — public home page
+  - [ ] Hero section with app name, tagline, and description
+  - [ ] Feature highlights (rate stores, manage users, owner dashboard)
+  - [ ] CTA buttons: "Login" and "Sign Up"
+  - [ ] Create `pages/LoginPage.jsx` — email + password form
   - [ ] Add validation feedback on each field
   - [ ] Route to role-specific dashboard after login
-  - [ ] Create `pages/SignupPage.tsx` — name, email, address, password
+  - [ ] Create `pages/SignupPage.jsx` — name, email, address, password
   - [ ] Add real-time char count for name (20–60) and address (max 400)
   - [ ] Add password strength indicator
   - [ ] Link between login ↔ signup
 - [ ] **4.2 Admin Dashboard Page**
-  - [ ] Create `pages/admin/AdminDashboard.tsx`
+  - [ ] Create `pages/dashboard/AdminDashboard.jsx`
   - [ ] Fetch stats from `/api/admin/dashboard`
   - [ ] Display 3 StatCards: total users, stores, ratings
   - [ ] Add loading state and error handling
 - [ ] **4.3 Admin Users Page**
-  - [ ] Create `pages/admin/AdminUsers.tsx`
+  - [ ] Create `pages/dashboard/AdminUsers.jsx`
   - [ ] Fetch users from `/api/admin/users`
   - [ ] Display in DataTable (name, email, address, role)
   - [ ] Add filter inputs above table
   - [ ] Add "Add User" button → opens Modal with form
   - [ ] Click row → navigate to user details
 - [ ] **4.4 Admin User Details Page**
-  - [ ] Create `pages/admin/UserDetails.tsx`
+  - [ ] Create `pages/dashboard/UserDetails.jsx`
   - [ ] Fetch user from `/api/admin/users/:id`
   - [ ] Display name, email, address, role
   - [ ] If store_owner → show their store's average rating
 - [ ] **4.5 Admin Stores Page**
-  - [ ] Create `pages/admin/AdminStores.tsx`
+  - [ ] Create `pages/dashboard/AdminStores.jsx`
   - [ ] Fetch stores from `/api/admin/stores`
   - [ ] Display in DataTable (name, email, address, rating)
   - [ ] Add filter inputs and sorting
   - [ ] Add "Add Store" button → opens Modal with form (assign owner)
 - [ ] **4.6 User Stores Page**
-  - [ ] Create `pages/user/UserStores.tsx`
+  - [ ] Create `pages/dashboard/UserStores.jsx`
   - [ ] Fetch stores from `/api/stores`
   - [ ] Display store cards with name, address, overall rating (stars)
   - [ ] Add search bar (filters by name/address)
   - [ ] Show user's own rating per store
   - [ ] Add submit/modify rating with StarRating component
-- [ ] **4.7 Change Password Pages**
-  - [ ] Create `pages/user/ChangePassword.tsx`
-  - [ ] Create `pages/owner/ChangePassword.tsx`
+- [ ] **4.7 Change Password Page**
+  - [ ] Create `pages/dashboard/ChangePassword.jsx`
   - [ ] Form: current password + new password + confirm new password
   - [ ] Validate new password (8–16, uppercase, special char)
   - [ ] Show success/error toast
 - [ ] **4.8 Owner Dashboard Page**
-  - [ ] Create `pages/owner/OwnerDashboard.tsx`
-  - [ ] Fetch from `/api/owner/dashboard`
+  - [ ] Create `pages/dashboard/OwnerDashboard.jsx`
+  - [ ] Fetch from `/api/store_owner/dashboard`
   - [ ] Display average rating (large number + stars)
   - [ ] Display table of users who rated (name, email, rating given)
 
@@ -459,4 +462,4 @@ frontend/src/
 3. **Owner flow**: Login → view dashboard (avg rating + raters) → change password → logout
 4. **Validation**: All form fields against rules
 5. **Sorting**: Asc/desc on all table columns
-6. **Type check**: `npm run build` passes on frontend
+6. **Build check**: `npm run build` passes on frontend (no TypeScript — Vite build only)
