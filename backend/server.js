@@ -1,10 +1,10 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const db = require("./config/db");
 
-// Load environment variables
 dotenv.config();
+
+const db = require("./config/db");
 
 const app = express();
 const PORT = process.env.PORT || 5000;

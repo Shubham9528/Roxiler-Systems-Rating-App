@@ -7,7 +7,7 @@ A full-stack web application where users can submit ratings (1–5) for stores. 
 | Layer        | Technology                                                 |
 | :----------- | :--------------------------------------------------------- |
 | **Frontend** | React 19 + TypeScript + Vite + Tailwind CSS v4             |
-| **Backend**  | Express.js + TypeScript                                    |
+| **Backend**  | Express.js                                                 |
 | **Database** | PostgreSQL                                                 |
 | **Auth**     | JWT (access + refresh tokens), bcrypt for password hashing |
 | **Routing**  | React Router v7                                            |
@@ -84,25 +84,24 @@ STORES (1) ── receives ──▶ (0..N) RATINGS
 
 ```
 backend/
-├── src/
-│   ├── index.ts                    # Express entry point
-│   ├── config/
-│   │   └── db.ts                   # PostgreSQL pool connection
-│   ├── middleware/
-│   │   ├── auth.ts                 # JWT verify + role authorization
-│   │   └── validate.ts             # Express-validator rules
-│   ├── controllers/
-│   │   ├── auth.controller.ts      # Signup, login, password update
-│   │   ├── admin.controller.ts     # Admin CRUD + dashboard
-│   │   ├── store.controller.ts     # Store listing, search, ratings
-│   │   └── owner.controller.ts     # Owner dashboard
-│   ├── routes/
-│   │   ├── auth.routes.ts
-│   │   ├── admin.routes.ts
-│   │   ├── store.routes.ts
-│   │   └── owner.routes.ts
-│   └── seed.ts                     # DB init + admin seeding
-├── tsconfig.json
+├── config/
+│   ├── db.js                       # PostgreSQL pool connection
+│   └── init.sql                    # Database schema (CREATE TABLEs + indexes)
+├── controllers/
+│   ├── auth.controller.js          # Signup, login, password update
+│   ├── admin.controller.js         # Admin CRUD + dashboard
+│   ├── store.controller.js         # Store listing, search, ratings
+│   └── store_owner.controller.js   # Owner dashboard
+├── middleware/
+│   ├── auth.js                     # JWT verify + role authorization
+│   └── validate.js                 # Express-validator rules
+├── routes/
+│   ├── auth.routes.js
+│   ├── admin.routes.js
+│   ├── store.routes.js
+│   └── store_owner.routes.js
+├── seed.js                         # DB init + admin seeding
+├── server.js                       # Express entry point
 ├── package.json
 └── .env
 ```
@@ -139,7 +138,7 @@ backend/
 | POST   | `/:id/rating` | Submit rating (1–5)                      |
 | PUT    | `/:id/rating` | Modify existing rating                   |
 
-### Owner Routes (`/api/owner`) — Store owners only
+### Owner Routes (`/api/store_owner`) — Store owners only
 
 | Method | Endpoint     | Description                     |
 | :----- | :----------- | :------------------------------ |
@@ -450,7 +449,6 @@ frontend/src/
   - [ ] Test owner flow: login → dashboard (avg + raters) → change password → logout
   - [ ] Test validation: submit invalid forms → verify error messages
   - [ ] Test sorting: click column headers → verify asc/desc
-
 
 ---
 

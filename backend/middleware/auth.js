@@ -1,7 +1,4 @@
 const jwt = require("jsonwebtoken");
-const dotenv = require("dotenv");
-
-dotenv.config();
 
 // ───── Verify JWT Token ─────
 // Extracts token from Authorization header, verifies it,
