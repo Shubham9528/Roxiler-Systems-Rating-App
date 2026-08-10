@@ -5,23 +5,23 @@ import DashboardLayout from "./pages/dashboard/DashboardLayout";
 
 // Public Pages
 import LandingPage from "./pages/LandingPage";
-import LoginPage from "./pages/LoginPage";
-import SignupPage from "./pages/SignupPage";
+import LoginPage from "./pages/auth/LoginPage";
+import SignupPage from "./pages/auth/SignupPage";
 
 // Admin Pages
-import AdminDashboard from "./pages/dashboard/AdminDashboard";
-import AdminUsers from "./pages/dashboard/AdminUsers";
-import AdminStores from "./pages/dashboard/AdminStores";
-import UserDetails from "./pages/dashboard/UserDetails";
+import AdminDashboard from "./pages/dashboard/admin/AdminDashboard";
+import AdminUsers from "./pages/dashboard/admin/AdminUsers";
+import AdminStores from "./pages/dashboard/admin/AdminStores";
+import UserDetails from "./pages/dashboard/user/UserDetails";
 
 // User Pages
-import UserStores from "./pages/dashboard/UserStores";
+import UserStores from "./pages/dashboard/user/UserStores";
 
 // Owner Pages
-import OwnerDashboard from "./pages/dashboard/OwnerDashboard";
+import OwnerDashboard from "./pages/dashboard/user/OwnerDashboard";
 
 // Shared Pages
-import ChangePassword from "./pages/dashboard/ChangePassword";
+import ChangePassword from "./pages/dashboard/auth/ChangePassword";
 
 function App() {
   return (

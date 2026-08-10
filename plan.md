@@ -167,9 +167,10 @@ frontend/src/
 │   ├── LoginPage.jsx                 # Single login (all roles)
 │   ├── SignupPage.jsx                # Normal user registration
 │   └── dashboard/
-│       ├── AdminDashboard.jsx        # Admin stats overview
-│       ├── AdminStores.jsx           # Admin store list + add store
-│       ├── AdminUsers.jsx            # Admin user list + add user
+│       ├── admin/
+│       │   ├── AdminDashboard.jsx        # Admin stats overview
+│       │   ├── AdminStores.jsx           # Admin store list + add store
+│       │   └── AdminUsers.jsx            # Admin user list + add user
 │       ├── UserDetails.jsx           # Admin individual user view
 │       ├── UserStores.jsx            # User browse + rate stores
 │       ├── OwnerDashboard.jsx        # Owner avg rating + raters list
@@ -369,58 +370,58 @@ frontend/src/
 
 ### Phase 4 — Frontend Pages
 
-- [ ] **4.1 Auth Pages**
-  - [ ] Create `pages/LandingPage.jsx` — public home page
-  - [ ] Hero section with app name, tagline, and description
-  - [ ] Feature highlights (rate stores, manage users, owner dashboard)
-  - [ ] CTA buttons: "Login" and "Sign Up"
-  - [ ] Create `pages/LoginPage.jsx` — email + password form
-  - [ ] Add validation feedback on each field
-  - [ ] Route to role-specific dashboard after login
-  - [ ] Create `pages/SignupPage.jsx` — name, email, address, password
-  - [ ] Add real-time char count for name (20–60) and address (max 400)
-  - [ ] Add password strength indicator
-  - [ ] Link between login ↔ signup
-- [ ] **4.2 Admin Dashboard Page**
-  - [ ] Create `pages/dashboard/AdminDashboard.jsx`
-  - [ ] Fetch stats from `/api/admin/dashboard`
-  - [ ] Display 3 StatCards: total users, stores, ratings
-  - [ ] Add loading state and error handling
-- [ ] **4.3 Admin Users Page**
-  - [ ] Create `pages/dashboard/AdminUsers.jsx`
-  - [ ] Fetch users from `/api/admin/users`
-  - [ ] Display in DataTable (name, email, address, role)
-  - [ ] Add filter inputs above table
-  - [ ] Add "Add User" button → opens Modal with form
-  - [ ] Click row → navigate to user details
-- [ ] **4.4 Admin User Details Page**
-  - [ ] Create `pages/dashboard/UserDetails.jsx`
-  - [ ] Fetch user from `/api/admin/users/:id`
-  - [ ] Display name, email, address, role
-  - [ ] If store_owner → show their store's average rating
-- [ ] **4.5 Admin Stores Page**
-  - [ ] Create `pages/dashboard/AdminStores.jsx`
-  - [ ] Fetch stores from `/api/admin/stores`
-  - [ ] Display in DataTable (name, email, address, rating)
-  - [ ] Add filter inputs and sorting
-  - [ ] Add "Add Store" button → opens Modal with form (assign owner)
-- [ ] **4.6 User Stores Page**
-  - [ ] Create `pages/dashboard/UserStores.jsx`
-  - [ ] Fetch stores from `/api/stores`
-  - [ ] Display store cards with name, address, overall rating (stars)
-  - [ ] Add search bar (filters by name/address)
-  - [ ] Show user's own rating per store
-  - [ ] Add submit/modify rating with StarRating component
-- [ ] **4.7 Change Password Page**
-  - [ ] Create `pages/dashboard/ChangePassword.jsx`
-  - [ ] Form: current password + new password + confirm new password
-  - [ ] Validate new password (8–16, uppercase, special char)
-  - [ ] Show success/error toast
-- [ ] **4.8 Owner Dashboard Page**
-  - [ ] Create `pages/dashboard/OwnerDashboard.jsx`
-  - [ ] Fetch from `/api/store_owner/dashboard`
-  - [ ] Display average rating (large number + stars)
-  - [ ] Display table of users who rated (name, email, rating given)
+- [✅] **4.1 Auth Pages**
+  - [✅] Create `pages/LandingPage.jsx` — public home page
+  - [✅] Hero section with app name, tagline, and description
+  - [✅] Feature highlights (rate stores, manage users, owner dashboard)
+  - [✅] CTA buttons: "Login" and "Sign Up"
+  - [✅] Create `pages/LoginPage.jsx` — email + password form
+  - [✅] Add validation feedback on each field
+  - [✅] Route to role-specific dashboard after login
+  - [✅] Create `pages/SignupPage.jsx` — name, email, address, password
+  - [✅] Add real-time char count for name (20–60) and address (max 400)
+  - [✅] Add password strength indicator
+  - [✅] Link between login ↔ signup
+- [✅] **4.2 Admin Dashboard Page**
+  - [✅] Create `pages/dashboard/admin/AdminDashboard.jsx`
+  - [✅] Fetch stats from `/api/admin/dashboard`
+  - [✅] Display 3 StatCards: total users, stores, ratings
+  - [✅] Add loading state and error handling
+- [✅] **4.3 Admin Users Page**
+  - [✅] Create `pages/dashboard/admin/AdminUsers.jsx`
+  - [✅] Fetch users from `/api/admin/users`
+  - [✅] Display in DataTable (name, email, address, role)
+  - [✅] Add filter inputs above table
+  - [✅] Add "Add User" button → opens Modal with form
+  - [✅] Click row → navigate to user details
+- [✅] **4.4 Admin User Details Page**
+  - [✅] Create `pages/dashboard/UserDetails.jsx`
+  - [✅] Fetch user from `/api/admin/users/:id`
+  - [✅] Display name, email, address, role
+  - [✅] If store_owner → show their store's average rating
+- [✅] **4.5 Admin Stores Page**
+  - [✅] Create `pages/dashboard/admin/AdminStores.jsx`
+  - [✅] Fetch stores from `/api/admin/stores`
+  - [✅] Display in DataTable (name, email, address, rating)
+  - [✅] Add filter inputs and sorting
+  - [✅] Add "Add Store" button → opens Modal with form (assign owner)
+- [✅] **4.6 User Stores Page**
+  - [✅] Create `pages/dashboard/UserStores.jsx`
+  - [✅] Fetch stores from `/api/stores`
+  - [✅] Display store cards with name, address, overall rating (stars)
+  - [✅] Add search bar (filters by name/address)
+  - [✅] Show user's own rating per store
+  - [✅] Add submit/modify rating with StarRating component
+- [✅] **4.7 Change Password Page**
+  - [✅] Create `pages/dashboard/ChangePassword.jsx`
+  - [✅] Form: current password + new password + confirm new password
+  - [✅] Validate new password (8–16, uppercase, special char)
+  - [✅] Show success/error toast
+- [✅] **4.8 Owner Dashboard Page**
+  - [✅] Create `pages/dashboard/OwnerDashboard.jsx`
+  - [✅] Fetch from `/api/store_owner/dashboard`
+  - [✅] Display average rating (large number + stars)
+  - [✅] Display table of users who rated (name, email, rating given)
 
 ---
 
