@@ -43,9 +43,9 @@ export default function DataTable({ columns, data, onRowClick }) {
   }, [data, sortConfig, filterText]);
 
   return (
-    <div className="bg-slate-800/50 backdrop-blur rounded-xl border border-slate-700/50 overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
       {/* Toolbar */}
-      <div className="p-4 border-b border-slate-700/50 flex justify-between items-center bg-slate-800/80">
+      <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
         <div className="relative w-full max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
           <input
@@ -53,32 +53,32 @@ export default function DataTable({ columns, data, onRowClick }) {
             placeholder="Search..."
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
-            className="w-full bg-slate-900/50 border border-slate-700 rounded-lg pl-10 pr-4 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+            className="w-full bg-white border border-slate-200 rounded-lg pl-10 pr-4 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
           />
         </div>
       </div>
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm text-slate-300">
-          <thead className="bg-slate-900/50 text-slate-400 uppercase text-xs font-semibold">
+        <table className="w-full text-left text-sm text-slate-700">
+          <thead className="bg-slate-50 text-slate-500 uppercase text-xs font-semibold border-b border-slate-200">
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
                   onClick={() => handleSort(col.key)}
-                  className="px-6 py-4 cursor-pointer hover:text-slate-200 transition-colors group"
+                  className="px-6 py-4 cursor-pointer hover:text-slate-900 transition-colors group"
                 >
                   <div className="flex items-center gap-2">
                     {col.label}
                     <div className="flex flex-col opacity-0 group-hover:opacity-100 transition-opacity">
                       <ChevronUp 
                         size={12} 
-                        className={sortConfig.key === col.key && sortConfig.direction === "asc" ? "text-indigo-400 opacity-100" : "-mb-1"} 
+                        className={sortConfig.key === col.key && sortConfig.direction === "asc" ? "text-indigo-600 opacity-100" : "-mb-1"} 
                       />
                       <ChevronDown 
                         size={12} 
-                        className={sortConfig.key === col.key && sortConfig.direction === "desc" ? "text-indigo-400 opacity-100" : ""} 
+                        className={sortConfig.key === col.key && sortConfig.direction === "desc" ? "text-indigo-600 opacity-100" : ""} 
                       />
                     </div>
                   </div>
@@ -86,13 +86,13 @@ export default function DataTable({ columns, data, onRowClick }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-700/50">
+          <tbody className="divide-y divide-slate-100">
             {filteredAndSortedData.length > 0 ? (
               filteredAndSortedData.map((row, i) => (
                 <tr 
                   key={row.id || i} 
                   onClick={() => onRowClick && onRowClick(row)}
-                  className={`group transition-colors ${onRowClick ? "cursor-pointer hover:bg-slate-700/30" : "hover:bg-slate-700/10"}`}
+                  className={`group transition-colors ${onRowClick ? "cursor-pointer hover:bg-slate-50" : "hover:bg-slate-50/50"}`}
                 >
                   {columns.map((col) => (
                     <td key={col.key} className="px-6 py-4 whitespace-nowrap">
@@ -103,7 +103,7 @@ export default function DataTable({ columns, data, onRowClick }) {
               ))
             ) : (
               <tr>
-                <td colSpan={columns.length} className="px-6 py-8 text-center text-slate-500">
+                <td colSpan={columns.length} className="px-6 py-8 text-center text-slate-400">
                   No results found.
                 </td>
               </tr>

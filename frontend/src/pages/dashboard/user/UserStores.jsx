@@ -96,8 +96,8 @@ export default function UserStores() {
     <div className="space-y-6 animate-in fade-in duration-300">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Stores</h1>
-          <p className="text-slate-400 text-sm">
+          <h1 className="text-2xl font-bold text-slate-900">Stores</h1>
+          <p className="text-slate-500 text-sm">
             Browse and rate stores in the platform.
           </p>
         </div>
@@ -108,10 +108,10 @@ export default function UserStores() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search stores..."
-            className="w-full sm:w-64 bg-slate-900 border border-slate-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-lg pl-10 pr-4 py-2 text-white placeholder-slate-500 transition-colors"
+            className="w-full sm:w-64 bg-white border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-lg pl-10 pr-4 py-2 text-slate-900 placeholder:text-slate-400 shadow-sm transition-colors"
           />
           <Search
-            className="absolute left-3 top-2.5 text-slate-500"
+            className="absolute left-3 top-2.5 text-slate-400"
             size={18}
           />
           <button type="submit" className="hidden">
@@ -122,15 +122,15 @@ export default function UserStores() {
 
       {loading ? (
         <div className="flex items-center justify-center h-64">
-          <Loader2 className="animate-spin text-indigo-500" size={32} />
+          <Loader2 className="animate-spin text-indigo-600" size={32} />
         </div>
       ) : stores.length === 0 ? (
-        <div className="text-center py-12 bg-slate-800/30 rounded-xl border border-slate-700/50">
-          <Store className="mx-auto text-slate-500 mb-3" size={48} />
-          <h3 className="text-lg font-medium text-white mb-1">
+        <div className="text-center py-12 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <Store className="mx-auto text-slate-400 mb-3" size={48} />
+          <h3 className="text-lg font-medium text-slate-900 mb-1">
             No stores found
           </h3>
-          <p className="text-slate-400 text-sm">
+          <p className="text-slate-500 text-sm">
             Try adjusting your search criteria
           </p>
         </div>
@@ -140,25 +140,25 @@ export default function UserStores() {
             <div
               key={store.id}
               onClick={() => openStoreModal(store)}
-              className="bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50 hover:border-indigo-500/50 rounded-xl p-5 cursor-pointer transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/10"
+              className="bg-white hover:bg-slate-50/80 border border-slate-200/80 hover:border-indigo-200 rounded-xl p-5 cursor-pointer shadow-sm hover:shadow-md transition-all hover:-translate-y-1"
             >
-              <h3 className="text-lg font-semibold text-white truncate mb-2">
+              <h3 className="text-lg font-semibold text-slate-900 truncate mb-2">
                 {store.name}
               </h3>
 
-              <div className="flex items-start gap-2 text-slate-400 mb-4">
-                <MapPin size={16} className="mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 text-slate-500 mb-4">
+                <MapPin size={16} className="mt-0.5 shrink-0 text-slate-400" />
                 <p className="text-sm line-clamp-2">
                   {store.address || "No address provided"}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 mt-auto pt-4 border-t border-slate-700/50">
+              <div className="flex items-center gap-2 mt-auto pt-4 border-t border-slate-100">
                 <Star className="text-amber-400 fill-amber-400" size={16} />
-                <span className="text-white font-medium">
+                <span className="text-slate-900 font-medium">
                   {store.average_rating}
                 </span>
-                <span className="text-slate-500 text-sm">Avg Rating</span>
+                <span className="text-slate-400 text-sm">Avg Rating</span>
               </div>
             </div>
           ))}
@@ -172,21 +172,21 @@ export default function UserStores() {
       >
         {detailsLoading ? (
           <div className="flex justify-center py-8">
-            <Loader2 className="animate-spin text-indigo-500" size={24} />
+            <Loader2 className="animate-spin text-indigo-600" size={24} />
           </div>
         ) : storeDetails ? (
           <div className="space-y-6">
             <div>
-              <p className="text-sm font-medium text-slate-400 mb-1">Address</p>
-              <p className="text-white">{storeDetails.address || "N/A"}</p>
+              <p className="text-sm font-medium text-slate-500 mb-1">Address</p>
+              <p className="text-slate-900 font-medium">{storeDetails.address || "N/A"}</p>
             </div>
 
-            <div className="flex items-center gap-6 p-4 bg-slate-900 rounded-lg border border-slate-800">
+            <div className="flex items-center gap-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
               <div>
-                <p className="text-sm text-slate-400 mb-1">Overall Rating</p>
+                <p className="text-sm text-slate-500 mb-1">Overall Rating</p>
                 <div className="flex items-center gap-2">
                   <Star className="text-amber-400 fill-amber-400" size={20} />
-                  <span className="text-xl font-bold text-white">
+                  <span className="text-xl font-bold text-slate-900">
                     {storeDetails.average_rating}
                   </span>
                   <span className="text-sm text-slate-500">
@@ -196,11 +196,11 @@ export default function UserStores() {
               </div>
             </div>
 
-            <div className="border-t border-slate-800 pt-6">
-              <h4 className="text-white font-medium mb-4">
+            <div className="border-t border-slate-100 pt-6">
+              <h4 className="text-slate-900 font-semibold mb-4">
                 {storeDetails.user_rating ? "Your Rating" : "Rate this store"}
               </h4>
-              <div className="flex flex-col items-center gap-4 bg-slate-900/50 p-6 rounded-xl border border-slate-700/50">
+              <div className="flex flex-col items-center gap-4 bg-slate-50 p-6 rounded-xl border border-slate-200">
                 <StarRating rating={userRating} setRating={setUserRating} />
 
                 <button
@@ -210,7 +210,7 @@ export default function UserStores() {
                     !userRating ||
                     userRating === storeDetails.user_rating
                   }
-                  className="w-full mt-2 inline-flex items-center justify-center py-2 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-700 disabled:text-slate-400 text-white text-sm font-medium rounded-lg transition-colors"
+                  className="w-full mt-2 inline-flex items-center justify-center py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-medium rounded-lg shadow-sm transition-colors"
                 >
                   {submittingRating ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -224,7 +224,7 @@ export default function UserStores() {
             </div>
           </div>
         ) : (
-          <p className="text-center text-slate-400 py-4">
+          <p className="text-center text-slate-500 py-4">
             Failed to load details.
           </p>
         )}

@@ -24,8 +24,8 @@ export default function StarRating({ rating = 0, setRating, readonly = false }) 
               size={24}
               className={`transition-colors ${
                 isFilled 
-                  ? "fill-amber-400 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]" 
-                  : "fill-slate-700 text-slate-600"
+                  ? "fill-amber-400 text-amber-400 drop-shadow-sm" 
+                  : "fill-slate-200 text-slate-300"
               }`}
             />
           </button>

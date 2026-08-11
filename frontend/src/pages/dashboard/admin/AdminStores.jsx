@@ -97,11 +97,11 @@ export default function AdminStores() {
       label: "Owner",
       render: (val, row) => (
         <div>
-          <p className="text-sm font-medium text-white">
+          <p className="text-sm font-medium text-slate-900">
             {val || "Unassigned"}
           </p>
           {row.owner_email && (
-            <p className="text-xs text-slate-400">{row.owner_email}</p>
+            <p className="text-xs text-slate-500">{row.owner_email}</p>
           )}
         </div>
       ),
@@ -110,7 +110,7 @@ export default function AdminStores() {
       key: "address",
       label: "Address",
       render: (val) => (
-        <div className="max-w-[200px] truncate" title={val}>
+        <div className="max-w-[200px] truncate text-slate-600" title={val}>
           {val}
         </div>
       ),
@@ -120,9 +120,9 @@ export default function AdminStores() {
       label: "Rating",
       render: (val, row) => (
         <div className="flex items-center gap-1">
-          <Star className="text-yellow-400 fill-yellow-400" size={14} />
-          <span className="font-medium text-white">{val}</span>
-          <span className="text-xs text-slate-400">({row.total_ratings})</span>
+          <Star className="text-amber-400 fill-amber-400" size={14} />
+          <span className="font-medium text-slate-900">{val}</span>
+          <span className="text-xs text-slate-500">({row.total_ratings})</span>
         </div>
       ),
     },
@@ -131,7 +131,7 @@ export default function AdminStores() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="animate-spin text-indigo-500" size={32} />
+        <Loader2 className="animate-spin text-indigo-600" size={32} />
       </div>
     );
   }
@@ -140,14 +140,14 @@ export default function AdminStores() {
     <div className="space-y-6 animate-in fade-in duration-300">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Stores</h1>
-          <p className="text-slate-400 text-sm">
+          <h1 className="text-2xl font-bold text-slate-900">Stores</h1>
+          <p className="text-slate-500 text-sm">
             Manage stores and assign store owners.
           </p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-sm transition-colors"
         >
           <Plus size={16} /> Add Store
         </button>
@@ -162,7 +162,7 @@ export default function AdminStores() {
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1">
               Store Name
             </label>
             <input
@@ -170,16 +170,16 @@ export default function AdminStores() {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className={`w-full bg-slate-900 border ${errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-slate-700 focus:border-indigo-500 focus:ring-indigo-500"} rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-1 transition-colors`}
+              className={`w-full bg-slate-50 border ${errors.name ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500"} rounded-lg px-4 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 transition-colors`}
               placeholder="20-60 characters"
             />
             {errors.name && (
-              <p className="text-red-400 text-xs mt-1">{errors.name}</p>
+              <p className="text-rose-600 text-xs mt-1 font-medium">{errors.name}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1">
               Email Address
             </label>
             <input
@@ -187,23 +187,23 @@ export default function AdminStores() {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className={`w-full bg-slate-900 border ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-slate-700 focus:border-indigo-500 focus:ring-indigo-500"} rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-1 transition-colors`}
+              className={`w-full bg-slate-50 border ${errors.email ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500"} rounded-lg px-4 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 transition-colors`}
               placeholder="store@example.com"
             />
             {errors.email && (
-              <p className="text-red-400 text-xs mt-1">{errors.email}</p>
+              <p className="text-rose-600 text-xs mt-1 font-medium">{errors.email}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1">
               Assign Owner
             </label>
             <select
               name="owner_id"
               value={formData.owner_id}
               onChange={handleChange}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
             >
               <option value="">Unassigned</option>
               {owners.map((owner) => (
@@ -215,7 +215,7 @@ export default function AdminStores() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-sm font-medium text-slate-700 mb-1">
               Store Address
             </label>
             <textarea
@@ -223,11 +223,11 @@ export default function AdminStores() {
               value={formData.address}
               onChange={handleChange}
               rows="3"
-              className={`w-full bg-slate-900 border ${errors.address ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-slate-700 focus:border-indigo-500 focus:ring-indigo-500"} rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-1 transition-colors resize-none`}
+              className={`w-full bg-slate-50 border ${errors.address ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500" : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500"} rounded-lg px-4 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 transition-colors resize-none`}
               placeholder="Full address (optional, max 400 chars)"
             />
             {errors.address && (
-              <p className="text-red-400 text-xs mt-1">{errors.address}</p>
+              <p className="text-rose-600 text-xs mt-1 font-medium">{errors.address}</p>
             )}
           </div>
 
@@ -235,7 +235,7 @@ export default function AdminStores() {
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-colors font-medium text-sm"
+              className="px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors font-medium text-sm"
               disabled={submitting}
             >
               Cancel
@@ -243,7 +243,7 @@ export default function AdminStores() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center min-w-[100px] px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-lg transition-colors"
+              className="inline-flex items-center justify-center min-w-[100px] px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-lg shadow-sm transition-colors"
             >
               {submitting ? (
                 <Loader2 size={16} className="animate-spin" />

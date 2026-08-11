@@ -27,7 +27,7 @@ const ChangePassword = lazy(() => import("./pages/dashboard/auth/ChangePassword"
 function App() {
   return (
     <>
-      <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+      <Toaster position="bottom-right" toastOptions={{ duration: 4000 }} />
       <Suspense fallback={<div className="flex h-screen items-center justify-center">Loading...</div>}>
         <Routes>
           {/* Public Routes */}

@@ -37,23 +37,23 @@ export default function Sidebar({ isOpen, setIsOpen }) {
       {/* Mobile backdrop */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}
 
       {/* Sidebar Panel */}
       <aside 
-        className={`fixed lg:static top-0 left-0 h-full w-64 bg-slate-800 border-r border-slate-700/50 z-50 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:static top-0 left-0 h-full w-64 bg-white border-r border-slate-200 z-50 transform transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         } flex flex-col`}
       >
-        <div className="h-16 flex items-center justify-between px-6 border-b border-slate-700/50">
-          <h2 className="text-xl font-bold bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
+        <div className="h-16 flex items-center justify-between px-6 border-b border-slate-200">
+          <h2 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
             Roxiler Rating
           </h2>
           <button 
-            className="lg:hidden text-slate-400 hover:text-white"
+            className="lg:hidden text-slate-400 hover:text-slate-700"
             onClick={() => setIsOpen(false)}
           >
             <X size={24} />
@@ -61,7 +61,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
         </div>
 
         <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-2">
-          <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4 px-2">
+          <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4 px-2">
             Menu
           </div>
           {links.map((link) => {
@@ -74,8 +74,8 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                 className={({ isActive }) => 
                   `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
                     isActive 
-                      ? "bg-indigo-500/10 text-indigo-400 font-medium" 
-                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-700/30"
+                      ? "bg-indigo-50 text-indigo-600 font-semibold shadow-sm" 
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                   }`
                 }
               >
