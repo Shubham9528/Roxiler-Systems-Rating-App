@@ -28,7 +28,6 @@ export default function AdminUsers() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
-  ///----------------------------PREV BUGGY CODE-------------------------------////
 
   const fetchUsers = async () => {
     try {
